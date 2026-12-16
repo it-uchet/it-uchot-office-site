@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персональные данные — ИТ-Учёт.Офис</title>
+<meta name="description" content="Как ИТ-Учёт.Офис работает с персональными данными: локальное хранение, доступ по ролям, журнал ПДн — кто и когда обращался к данным, отзыв согласия.">
+<link rel="canonical" href="https://it-uchot.ru/privacy.html">
+<meta property="og:title" content="Персональные данные — ИТ-Учёт.Офис">
+<meta property="og:description" content="Локальное хранение, доступ по ролям и журнал ПДн: кто, когда и зачем обращался к данным сотрудников.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-uchot.ru/privacy.html">
+<meta property="og:image" content="https://it-uchot.ru/img/logo.svg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="img/logo.svg" alt="ИТ-Учёт.Офис">
+      <span>ИТ-Учёт.Офис<small>управление ИТ-службой</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="editions.html">Редакции</a>
+      <a href="download.html">Скачать</a>
+      <a href="faq.html">Вопросы</a>
+      <a href="docs.html">Документация</a>
+      <a href="security.html">Безопасность</a>
+      <a href="contacts.html">Контакты</a>
+      <a class="btn btn-primary" href="download.html">Скачать демо</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h1 class="section-title">Персональные данные в ИТ-Учёт.Офис</h1>
+    <p class="section-sub">
+      Программа устанавливается на ваши компьютеры и содержит персональные
+      данные сотрудников организации (ФИО, должность, контакты, закреплённая
+      техника). Ниже описано, как организована работа с этими данными —
+      это важно и для организации-заказчика, и для её сотрудников.
+    </p>
+
+    <h2 class="section-title">Как хранятся данные</h2>
+    <div class="features mb-3">
+      <div class="feature">
+        <h3>Локальное хранение</h3>
+        <p>Все данные — включая персональные данные сотрудников — хранятся
+        в папке данных приложения на вашем ПК или сервере (SQLite с WAL либо
+        подключённый PostgreSQL). За пределы вашей инфраструктуры данные
+        не передаются.</p>
+      </div>
+      <div class="feature">
+        <h3>Доступ по ролям</h3>
+        <p>Доступ к данным разграничивается ролями: администратор, специалист,
+        руководитель и другие. Сотрудник видит только те данные, которые
+        нужны для его работы.</p>
+      </div>
+      <div class="feature">
+        <h3>Защита учётных записей</h3>
+        <p>Пароли хранятся в виде хешей с солью (scrypt), формы защищены от
+        CSRF, входы и действия фиксируются в журнале.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Журнал ПДн: кто и когда смотрел данные</h2>
+    <p class="section-sub">
+      В системе ведётся отдельный журнал доступа к персональным данным.
+      Каждое обращение к записи сотрудника (просмотр, изменение, выгрузка)
+      фиксируется:
+    </p>
+    <div class="table-wrap mb-3">
+      <table class="license-table">
+        <thead>
+          <tr><th>Что фиксируется</th><th>Описание</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Пользователь</td>
+            <td>Кто из сотрудников ИТ-службы обращался к данным (учётная запись в системе).</td>
+          </tr>
+          <tr>
+            <td>Запись</td>
+            <td>К каким именно данным: сотрудник, устройство, документ и т.д.</td>
+          </tr>
+          <tr>
+            <td>Действие</td>
+            <td>Что было сделано: просмотр, изменение, экспорт и т.д.</td>
+          </tr>
+          <tr>
+            <td>Время и IP-адрес</td>
+            <td>Когда произошло обращение и с какого адреса.</td>
+          </tr>
+          <tr>
+            <td>Причина</td>
+            <td>Указываемая причина обращения к персональным данным.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Журнал ПДн просматривается в разделе «Админ → Журнал ПДн». Это позволяет
+      организации отвечать на запросы сотрудников «кто и когда смотрел мои
+      данные» и контролировать обоснованность обращений к персональным данным.
+    </p>
+    <div class="screenshot-grid mb-3">
+      <div class="screenshot-card">
+        <div class="shot">
+          <img src="img/screens/admin_pdn_logs.png" alt="Журнал доступа к персональным данным в разделе Админ → Журнал ПДн">
+        </div>
+        <div class="caption"><b>Админ → Журнал ПДн</b><span>Каждое обращение к персональным данным: пользователь, запись, действие, IP, время, причина.</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Согласие и отзыв</h2>
+    <div class="features mb-3">
+      <div class="feature">
+        <h3>Согласие сотрудника</h3>
+        <p>Ведение учёта оборудования и задач, связанных с персональными
+        данными, обычно охватывается трудовыми отношениями и локальными
+        актами организации. Организация самостоятельно определяет правовые
+        основания обработки в соответствии с 152-ФЗ.</p>
+      </div>
+      <div class="feature">
+        <h3>Отзыв согласия</h3>
+        <p>Сотрудник может запросить сведения о том, кто и когда обращался
+        к его данным (по журналу ПДн), а также отозвать согласие на обработку —
+        через администратора системы или по контактам ниже.</p>
+      </div>
+      <div class="feature">
+        <h3>Удаление данных</h3>
+        <p>Удаление учётных записей, сотрудников и связанных записей
+        выполняется администратором; для удаления данных безвозвратно
+        обратитесь к нам — данные находятся на вашем сервере, и мы помогаем
+        с очисткой.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Контакты по вопросам данных</h2>
+    <p class="section-sub">
+      По вопросам обработки персональных данных в системе обращайтесь
+      через Telegram-бота <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a>
+      или по e-mail: <a href="mailto:ituchetoffice@ro.ru">ituchetoffice@ro.ru</a>.
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>ИТ-Учёт.Офис</h4>
+      <p style="margin:0">Единая платформа управления ИТ-службой и инфраструктурой организации:
+      оборудование, задачи, печать, сотрудники. От небольшого ИТ-отдела до распределённой инфраструктуры предприятия.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <ul>
+        <li><a href="editions.html">Редакции и цены</a></li>
+        <li><a href="download.html">Скачать демо</a></li>
+        <li><a href="faq.html">Частые вопросы</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="security.html">Безопасность и архитектура</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="privacy.html">Персональные данные</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <ul>
+        <li>Telegram-бот: <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a></li>
+        <li>E-mail: <a href="mailto:ituchetoffice@ro.ru">ituchetoffice@ro.ru</a></li>
+        <li>Заявка на сайте: <a href="contacts.html">форма заявки</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 ИТ-Учёт.Офис · Продукт разработан с использованием технологий генеративного искусственного интеллекта
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

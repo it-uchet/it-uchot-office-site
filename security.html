@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безопасность и архитектура — ИТ-Учёт.Офис</title>
+<meta name="description" content="Как устроена безопасность ИТ-Учёт.Офис: локальное хранение данных, пароли с солью, HTTPS с самоподписанным сертификатом, правило брандмауэра, офлайн-лицензия, обновления с проверкой Ed25519-подписи, журнал ПДн и действий.">
+<link rel="canonical" href="https://it-uchot.ru/security.html">
+<meta property="og:title" content="Безопасность и архитектура — ИТ-Учёт.Офис">
+<meta property="og:description" content="Локальное хранение данных, пароли с солью, HTTPS, брандмауэр, Ed25519-подпись обновлений, журнал ПДн.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://it-uchot.ru/security.html">
+<meta property="og:image" content="https://it-uchot.ru/img/logo.svg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="img/logo.svg" alt="ИТ-Учёт.Офис">
+      <span>ИТ-Учёт.Офис<small>управление ИТ-службой</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="editions.html">Редакции</a>
+      <a href="download.html">Скачать</a>
+      <a href="faq.html">Вопросы</a>
+      <a href="docs.html">Документация</a>
+      <a href="security.html">Безопасность</a>
+      <a href="contacts.html">Контакты</a>
+      <a class="btn btn-primary" href="download.html">Скачать демо</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h1 class="section-title">Безопасность и архитектура</h1>
+    <p class="section-sub">
+      Программа работает на вашем компьютере или сервере: данные не покидают
+      вашу инфраструктуру. Ниже — как это устроено, без общих слов.
+    </p>
+
+    <h2 class="section-title">Где хранятся данные</h2>
+    <div class="features mb-3">
+      <div class="feature">
+        <h3>Локальное хранение</h3>
+        <p>Данные хранятся в папке данных приложения на вашем ПК или сервере:
+        файл базы SQLite (с поддержкой WAL) либо подключённый PostgreSQL.
+        За пределы вашей инфраструктуры данные не передаются.</p>
+      </div>
+      <div class="feature">
+        <h3>Офлайн-лицензия</h3>
+        <p>Ключ активируется строкой или файлом .lic без доступа к интернету.
+        Проверка обновлений выполняется только по желанию и отключается
+        настройкой для закрытых сетей.</p>
+      </div>
+      <div class="feature">
+        <h3>Резервное копирование</h3>
+        <p>«Создать бэкап» — в разделе «Админ → Система» или в трее приложения:
+        контрольная точка WAL и zip-архив активной базы в папку backups с датой.
+        Восстановление — подключением файла на любом ПК.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Доступ и разграничение прав</h2>
+    <div class="features mb-3">
+      <div class="feature">
+        <h3>Пароли</h3>
+        <p>Пароли хранятся только в виде хешей с индивидуальной солью
+        (алгоритм scrypt). При каждом входе пароль проверяется через хеш —
+        восстановить пароль из базы данных нельзя.</p>
+      </div>
+      <div class="feature">
+        <h3>Роли и журнал действий</h3>
+        <p>Доступ разграничивается ролями: администратор, специалист,
+        руководитель и другие. Действия с данными и входы в систему
+        фиксируются в журнале: кто, когда, с какого IP и что изменил.</p>
+      </div>
+      <div class="feature">
+        <h3>Защита сессий и форм</h3>
+        <p>Сессии на основе Flask-Login с подписанными cookie, формы
+        защищены от CSRF-атак (подпись каждого запроса).</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Журнал персональных данных (ПДн)</h2>
+    <p class="section-sub">
+      Обращение к персональным данным сотрудников отслеживается отдельно:
+      в журнале ПДн видно, кто, к какой записи (сотрудник, устройство и т.д.),
+      когда и с какого IP-адреса обращался, и по какой причине. Это позволяет
+      контролировать доступ к персональным данным и отвечать на запросы
+      сотрудников «кто и когда смотрел мои данные».
+    </p>
+    <div class="screenshot-grid mb-3">
+      <div class="screenshot-card">
+        <div class="shot">
+          <img src="img/screens/admin_pdn_logs.png" alt="Журнал доступа к персональным данным: кто, к какой записи, когда и с какого IP обращался">
+        </div>
+        <div class="caption"><b>Журнал ПДн</b><span>Админ → Журнал ПДн: пользователь, запись, действие, IP-адрес, время и причина.</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Сеть и HTTPS</h2>
+    <div class="features mb-3">
+      <div class="feature">
+        <h3>HTTPS с самоподписанным сертификатом</h3>
+        <p>Раздел «Админ → Безопасность»: включение HTTPS генерирует
+        самоподписанный сертификат RSA-2048 (SHA-256, срок 5 лет) с именами
+        localhost и 127.0.0.1, и сервер запускается по защищённому протоколу.
+        Браузеры покажут предупреждение о сертификате — добавьте его в
+        доверенные или используйте <code>https://127.0.0.1:8080</code>.</p>
+      </div>
+      <div class="feature">
+        <h3>Правило брандмауэра</h3>
+        <p>При первом запуске создаётся правило Windows Firewall «ИТ-Учёт.Офис
+        (локальный сервер)»: входящий TCP на порт сервера (по умолчанию 8080)
+        с ограничением на локальную подсеть — доступ только с компьютеров
+        вашей сети.</p>
+      </div>
+      <div class="feature">
+        <h3>Проверка порта</h3>
+        <p>Перед стартом программа проверяет, что порт не занят другим
+        приложением (честная проверка SO_EXCLUSIVEADDRUSE), и не запускается
+        поверх чужого слушателя.</p>
+      </div>
+    </div>
+    <div class="screenshot-grid mb-3">
+      <div class="screenshot-card">
+        <div class="shot">
+          <img src="img/screens/admin_security.png" alt="Страница Безопасность в админке: HTTPS, брандмауэр, хранение секретов">
+        </div>
+        <div class="caption"><b>Админ → Безопасность</b><span>HTTPS, брандмауэр Windows и хранение секретов в одном месте.</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Секреты и ключи</h2>
+    <div class="table-wrap mb-3">
+      <table class="license-table">
+        <thead>
+          <tr><th>Что</th><th>Как хранится</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ключ шифрования данных (ENCRYPTION_KEY)</td>
+            <td>Генерируется при первом запуске (Fernet), хранится в
+            settings.json папки данных; им шифруются пароли почты и NOC.</td>
+          </tr>
+          <tr>
+            <td>Лицензия</td>
+            <td>Файл license.key в папке данных; активация офлайн.</td>
+          </tr>
+          <tr>
+            <td>Приватный ключ сертификата HTTPS</td>
+            <td>В папке данных certs; доступ ограничен.</td>
+          </tr>
+          <tr>
+            <td>Права доступа к файлам с секретами</td>
+            <td>При каждом запуске ACL ограничивается текущим пользователем
+            Windows (icacls): settings.json, license.key и ключ сертификата.</td>
+          </tr>
+          <tr>
+            <td>Ключ подписи обновлений</td>
+            <td>Приватный ключ Ed25519 — только у разработчика. Публичный ключ
+            встроен в приложение — в пакеты обновлений не входит.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Обновления</h2>
+    <div class="table-wrap" style="padding:20px">
+      <ul class="check-list">
+        <li>Проверка наличия новой версии — при запуске (можно отключить для закрытых сетей) или из трея</li>
+        <li>Пакет скачивается с сервера обновлений по HTTPS: <code>version.json</code> + <code>EXE</code> + <code>EXE.sig</code></li>
+        <li>Подпись пакета проверяется по Ed25519 встроенным публичным ключом — файл заменяется только после успешной проверки</li>
+        <li>Заменяется только файл приложения: базы данных, лицензия, настройки и файлы не затрагиваются</li>
+        <li>Для закрытых сетей — ручная замена EXE поверх старого с сохранением папки данных</li>
+      </ul>
+    </div>
+
+    <div class="cta mt-3">
+      <h2>Проверьте безопасность на демо-версии</h2>
+      <p>Скачайте демо: в разделе «Админ → Безопасность» включите HTTPS,
+      создайте правило брандмауэра и посмотрите журнал ПДн на демонстрационной
+      базе.</p>
+      <a class="btn btn-accent btn-lg" href="download.html">Скачать демо-версию</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>ИТ-Учёт.Офис</h4>
+      <p style="margin:0">Единая платформа управления ИТ-службой и инфраструктурой организации:
+      оборудование, задачи, печать, сотрудники. От небольшого ИТ-отдела до распределённой инфраструктуры предприятия.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <ul>
+        <li><a href="editions.html">Редакции и цены</a></li>
+        <li><a href="download.html">Скачать демо</a></li>
+        <li><a href="faq.html">Частые вопросы</a></li>
+        <li><a href="docs.html">Документация</a></li>
+        <li><a href="security.html">Безопасность и архитектура</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="privacy.html">Персональные данные</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <ul>
+        <li>Telegram-бот: <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a></li>
+        <li>E-mail: <a href="mailto:ituchetoffice@ro.ru">ituchetoffice@ro.ru</a></li>
+        <li>Заявка на сайте: <a href="contacts.html">форма заявки</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 ИТ-Учёт.Офис · Продукт разработан с использованием технологий генеративного искусственного интеллекта
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
