@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -45,20 +45,22 @@
 
     <div class="features mb-3">
       <div class="feature">
-        <h3>Telegram-бот</h3>
-        <p>Регистрация, выбор версии, инструкции и консультации — <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a>.</p>
+        <h3>Форма заявки</h3>
+        <p>Основной канал связи: заполните форму ниже — сформированный текст заявки
+        отправляется в наш Telegram-бот, и менеджер свяжется с вами в течение рабочего дня.</p>
       </div>
       <div class="feature">
         <h3>E-mail</h3>
         <p>Напишите нам: <a href="mailto:ituchetoffice@ro.ru">ituchetoffice@ro.ru</a>. Ответим в течение рабочего дня.</p>
       </div>
       <div class="feature">
-        <h3>Форма заявки</h3>
-        <p>Оставьте контакты — заявка формируется для отправки боту, и мы свяжемся с вами в течение рабочего дня.</p>
+        <h3>Telegram-бот</h3>
+        <p>Регистрация, выбор версии, инструкции и консультации — <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a>.</p>
       </div>
       <div class="feature">
         <h3>Документация</h3>
-        <p>Инструкции по установке и эксплуатации — в разделе <a href="docs.html">«Документация»</a>.</p>
+        <p>Инструкции по установке и эксплуатации — в разделе <a href="docs.html">«Документация»</a>,
+        прайс-лист — в <a href="files/pricing.pdf">PDF</a>.</p>
       </div>
     </div>
 
@@ -72,6 +74,10 @@
           <input type="text" id="contact_name" name="name" required placeholder="Иван Иванов" aria-required="true">
         </div>
         <div>
+          <label for="contact_email">Email *</label>
+          <input type="email" id="contact_email" name="email" required placeholder="name@company.ru" aria-required="true">
+        </div>
+        <div>
           <label for="contact_org">Организация</label>
           <input type="text" id="contact_org" name="organization" placeholder="ООО «Пример»">
         </div>
@@ -79,9 +85,15 @@
           <label for="contact_phone">Телефон</label>
           <input type="tel" id="contact_phone" name="phone" placeholder="+7 (___) ___-__-__">
         </div>
-        <div>
-          <label for="contact_email">Email</label>
-          <input type="email" id="contact_email" name="email" placeholder="name@company.ru">
+        <div class="full">
+          <label for="contact_edition">Интересующая редакция</label>
+          <select id="contact_edition" name="edition">
+            <option value="" selected>Нужна помощь с выбором</option>
+            <option>Демо</option>
+            <option>Lite</option>
+            <option>Базовая</option>
+            <option>Full</option>
+          </select>
         </div>
         <div class="full">
           <label for="contact_msg">Что нужно автоматизировать?</label>
@@ -93,15 +105,16 @@
         <label for="contact_consent">
           Соглашаюсь на обработку персональных данных в соответствии с
           <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.
-          Согласие можно отозвать в любой момент, написав нам в Telegram.
+          Согласие можно отозвать в любой момент, написав нам по e-mail или в Telegram.
         </label>
       </div>
       <button class="btn btn-primary" type="submit">Отправить заявку</button>
       <p class="hint" style="margin:12px 0 0">
-        Заявка отправляется через Telegram-бота: откройте
-        <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a>,
-        нажмите /start и отправьте сформированный текст. Это гарантирует доставку
-        и ответ менеджера.
+        После нажатия кнопки откроется Telegram-бот
+        <a href="https://t.me/IT_uchet_bot" target="_blank" rel="noopener">@IT_uchet_bot</a>:
+        нажмите /start и отправьте сформированный текст заявки. Это гарантирует
+        доставку и ответ менеджера. Познакомиться с ценами можно заранее —
+        <a href="files/pricing.pdf">прайс-лист (PDF)</a>.
       </p>
     </form>
   </div>
@@ -118,6 +131,7 @@
       <h4>Разделы</h4>
       <ul>
         <li><a href="editions.html">Редакции и цены</a></li>
+        <li><a href="files/pricing.pdf">Прайс-лист (PDF)</a></li>
         <li><a href="download.html">Скачать демо</a></li>
         <li><a href="faq.html">Частые вопросы</a></li>
         <li><a href="docs.html">Документация</a></li>

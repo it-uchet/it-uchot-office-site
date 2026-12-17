@@ -58,6 +58,7 @@
       var org = (form.querySelector("[name=organization]") || {}).value || "";
       var phone = (form.querySelector("[name=phone]") || {}).value || "";
       var email = (form.querySelector("[name=email]") || {}).value || "";
+      var edition = (form.querySelector("[name=edition]") || {}).value || "";
       var msg = (form.querySelector("[name=message]") || {}).value || "";
       var consent = form.querySelector("[name=consent]");
       if (consent && !consent.checked) {
@@ -68,12 +69,13 @@
         showResult("err", "Укажите ваше имя.");
         return;
       }
-      if (!phone.trim() && !email.trim()) {
-        showResult("err", "Укажите телефон или email для связи.");
+      if (!email.trim()) {
+        showResult("err", "Укажите email для связи.");
         return;
       }
 
       var lines = ["Заявка с сайта ИТ-Учёт.Офис", "Имя: " + name.trim()];
+      if (edition) lines.push("Интересующая редакция: " + edition);
       if (org.trim()) lines.push("Организация: " + org.trim());
       if (phone.trim()) lines.push("Телефон: " + phone.trim());
       if (email.trim()) lines.push("Email: " + email.trim());
