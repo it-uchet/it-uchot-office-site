@@ -92,7 +92,7 @@
       copyBtn.textContent = "Скопировать текст";
       var tgBtn = document.createElement("a");
       tgBtn.className = "btn btn-ghost";
-      tgBtn.href = "https://t.me/IT_uchet_bot";
+      tgBtn.href = "https://t.me/IT_uchet_bot?text=" + encodeURIComponent(text);
       tgBtn.target = "_blank";
       tgBtn.rel = "noopener";
       tgBtn.textContent = "Открыть Telegram-бота";
@@ -101,7 +101,7 @@
 
       result.innerHTML = "";
       result.appendChild(document.createTextNode(
-        "Заявка сформирована. Откройте бота, нажмите /start и отправьте ему этот текст — менеджер ответит в течение рабочего дня."));
+        "Заявка сформирована. Откройте Telegram-бота, нажмите /start и отправьте сообщение — текст уже подготовлен и вставлен в поле ввода. Заявка будет передана менеджеру после отправки."));
       result.appendChild(ta);
       var row = document.createElement("div");
       row.className = "copy-row";

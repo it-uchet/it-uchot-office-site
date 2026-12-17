@@ -343,6 +343,18 @@ a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid #
   background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 20px;
 }
+.verify-block h3 { margin: 0 0 8px; font-size: 16px; color: var(--dark); }
+
+/* ===== Баннер прайс-листа ===== */
+.price-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: linear-gradient(135deg, #0e4f7c, #0b6bcb); color: #fff;
+  border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.price-banner b { font-size: 17px; display: block; margin-bottom: 4px; }
+.price-banner span { font-size: 13.5px; color: #c9ddef; }
+.price-banner .btn { flex-shrink: 0; }
 .verify-block .hash {
   font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
   background: #f2f6fb; border: 1px solid var(--border); border-radius: 8px;
